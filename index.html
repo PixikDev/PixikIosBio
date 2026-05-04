@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>PixikDev</title>
+
+<link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:"SF Pro Display",sans-serif;
+background:#000;
+color:white;
+overflow:hidden;
+}
+
+.bg{
+position:fixed;
+inset:0;
+background:url("https://i.pinimg.com/736x/86/09/44/860944cbe5fd6710e1254f003088538e.jpg") center/cover;
+filter:brightness(0.7);
+}
+
+.blur{
+position:fixed;
+inset:0;
+backdrop-filter:blur(40px);
+background:rgba(0,0,0,0.4);
+}
+
+.card{
+position:relative;
+width:360px;
+padding:20px;
+border-radius:30px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(30px);
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+transition:0.4s;
+}
+
+.avatar{
+width:90px;
+height:90px;
+border-radius:50%;
+margin:auto;
+display:block;
+border:2px solid rgba(255,255,255,0.2);
+transition:0.3s;
+}
+.avatar:hover{
+transform:scale(1.05);
+}
+
+.name{
+text-align:center;
+font-size:26px;
+font-weight:600;
+margin-top:10px;
+}
+
+.desc{
+text-align:center;
+opacity:0.7;
+margin-top:5px;
+min-height:20px;
+}
+
+.btn{
+margin-top:10px;
+padding:12px;
+border-radius:16px;
+background:rgba(255,255,255,0.1);
+text-align:center;
+transition:0.25s;
+}
+.btn:hover{
+background:rgba(255,255,255,0.2);
+}
+
+.player{
+margin-top:15px;
+padding:12px;
+border-radius:20px;
+background:rgba(255,255,255,0.08);
+}
+
+.row{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.play{
+width:40px;
+height:40px;
+border-radius:50%;
+background:white;
+color:black;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+cursor:pointer;
+}
+
+.range{
+flex:1;
+}
+
+.volume{
+width:100%;
+margin-top:6px;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:100;
+font-size:28px;
+cursor:pointer;
+transition:1s;
+}
+
+.hide{
+opacity:0;
+pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="blur"></div>
+
+<div id="overlay" class="overlay">Tap to enter</div>
+
+<div style="display:flex;justify-content:center;align-items:center;height:100vh;">
+
+<div class="card" id="card">
+
+<img src="./ava.jpg" class="avatar">
+
+<div class="name">PixikDev</div>
+<div id="desc" class="desc"></div>
+
+<div class="btn" onclick="openLink('https://github.com/PixikDev')">GitHub</div>
+<div class="btn" onclick="openLink('https://t.me/pdarksss')">Telegram</div>
+<div class="btn" onclick="openLink('https://t.me/PDark_s')">About Me</div>
+
+<div class="player">
+<div class="row">
+<div id="play" class="play">▶</div>
+<input id="progress" type="range" class="range">
+</div>
+<input id="volume" type="range" min="0" max="1" step="0.01" value="0.3" class="volume">
+</div>
+
+<audio id="audio" src="./123.mp3" loop></audio>
+
+</div>
+
+</div>
+
+<script>
+const text="Hello I'm PixiKDev!"
+let i=0
+
+function type(){
+if(i<text.length){
+document.getElementById("desc").innerHTML+=text[i]
+i++
+setTimeout(type,40)
+}
+}
+
+function openLink(url){
+window.open(url,"_blank")
+}
+
+const audio=document.getElementById("audio")
+const play=document.getElementById("play")
+const progress=document.getElementById("progress")
+const volume=document.getElementById("volume")
+
+play.onclick=()=>{
+if(audio.paused){
+audio.play()
+play.innerHTML="❚❚"
+}else{
+audio.pause()
+play.innerHTML="▶"
+}
+}
+
+volume.oninput=()=>audio.volume=volume.value
+
+audio.addEventListener("loadedmetadata",()=>{
+progress.max=audio.duration
+})
+
+audio.addEventListener("timeupdate",()=>{
+progress.value=audio.currentTime
+})
+
+progress.oninput=()=>{
+audio.currentTime=progress.value
+}
+
+document.getElementById("overlay").onclick=()=>{
+document.getElementById("overlay").classList.add("hide")
+audio.play().catch(()=>{})
+type()
+}
+
+const card=document.getElementById("card")
+
+document.addEventListener("mousemove",(e)=>{
+const x=(window.innerWidth/2-e.clientX)/40
+const y=(window.innerHeight/2-e.clientY)/40
+card.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`
+})
+</script>
+
+</body>
+</html>
