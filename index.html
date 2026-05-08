@@ -1,234 +1,427 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<title>PixikDev</title>
+  <title>N-CULTURE</title>
 
-<link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
 
-<style>
-body{
-margin:0;
-font-family:"SF Pro Display",sans-serif;
-background:#000;
-color:white;
-overflow:hidden;
-}
+  <style>
+    body {
+      background: #000;
+      overflow-x: hidden;
+      font-family: Arial, sans-serif;
+    }
 
-.bg{
-position:fixed;
-inset:0;
-background:url("https://i.pinimg.com/736x/86/09/44/860944cbe5fd6710e1254f003088538e.jpg") center/cover;
-filter:brightness(0.7);
-}
-
-.blur{
-position:fixed;
-inset:0;
-backdrop-filter:blur(40px);
-background:rgba(0,0,0,0.4);
-}
-
-.card{
-position:relative;
-width:360px;
-padding:20px;
-border-radius:30px;
-background:rgba(255,255,255,0.08);
-backdrop-filter:blur(30px);
-box-shadow:0 10px 40px rgba(0,0,0,0.5);
-transition:0.4s;
-}
-
-.avatar{
-width:90px;
-height:90px;
-border-radius:50%;
-margin:auto;
-display:block;
-border:2px solid rgba(255,255,255,0.2);
-transition:0.3s;
-}
-.avatar:hover{
-transform:scale(1.05);
-}
-
-.name{
-text-align:center;
-font-size:26px;
-font-weight:600;
-margin-top:10px;
-}
-
-.desc{
-text-align:center;
-opacity:0.7;
-margin-top:5px;
-min-height:20px;
-}
-
-.btn{
-margin-top:10px;
-padding:12px;
-border-radius:16px;
-background:rgba(255,255,255,0.1);
-text-align:center;
-transition:0.25s;
-}
-.btn:hover{
-background:rgba(255,255,255,0.2);
-}
-
-.player{
-margin-top:15px;
-padding:12px;
-border-radius:20px;
-background:rgba(255,255,255,0.08);
-}
-
-.row{
-display:flex;
-align-items:center;
-gap:10px;
-}
-
-.play{
-width:40px;
-height:40px;
-border-radius:50%;
-background:white;
-color:black;
-display:flex;
-align-items:center;
-justify-content:center;
-font-weight:bold;
-cursor:pointer;
-}
-
-.range{
-flex:1;
-}
-
-.volume{
-width:100%;
-margin-top:6px;
-}
-
-.overlay{
-position:fixed;
-inset:0;
-background:#000;
-display:flex;
-align-items:center;
-justify-content:center;
-z-index:100;
-font-size:28px;
-cursor:pointer;
-transition:1s;
-}
-
-.hide{
-opacity:0;
-pointer-events:none;
-}
-</style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
 </head>
 
-<body>
+<body class="text-white">
 
-<div class="bg"></div>
-<div class="blur"></div>
+  <div class="min-h-screen overflow-hidden relative">
 
-<div id="overlay" class="overlay">Tap to enter</div>
+    <div class="absolute inset-0 bg-gradient-to-br from-fuchsia-700/30 via-black to-cyan-500/20 blur-3xl"></div>
 
-<div style="display:flex;justify-content:center;align-items:center;height:100vh;">
+    <header class="relative z-10 px-8 py-6 flex items-center justify-between border-b border-white/10 backdrop-blur-xl">
 
-<div class="card" id="card">
+      <div>
+        <h1 class="text-3xl font-black tracking-wide">
+          НК-КУЛЬТУРА
+        </h1>
 
-<img src="./ava.jpg" class="avatar">
+        <p class="text-sm text-white/60">
+          Культурный центр Нижнекамска
+        </p>
+      </div>
 
-<div class="name">PixikDev</div>
-<div id="desc" class="desc"></div>
+      <nav class="hidden md:flex gap-8 text-sm text-white/70">
 
-<div class="btn" onclick="openLink('https://github.com/PixikDev')">GitHub</div>
-<div class="btn" onclick="openLink('https://t.me/pdarksss')">Telegram</div>
-<div class="btn" onclick="openLink('https://t.me/PDark_s')">About Me</div>
+        <a href="#events" class="hover:text-white transition">
+          Мероприятия
+        </a>
 
-<div class="player">
-<div class="row">
-<div id="play" class="play">▶</div>
-<input id="progress" type="range" class="range">
-</div>
-<input id="volume" type="range" min="0" max="1" step="0.01" value="0.3" class="volume">
-</div>
+        <a href="#tickets" class="hover:text-white transition">
+          Билеты
+        </a>
 
-<audio id="audio" src="./123.mp3" loop></audio>
+        <a href="#contacts" class="hover:text-white transition">
+          Контакты
+        </a>
 
-</div>
+      </nav>
 
-</div>
+    </header>
 
-<script>
-const text="Hello I'm PixiKDev!"
-let i=0
+    <section class="relative z-10 px-8 pt-24 pb-24 max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
 
-function type(){
-if(i<text.length){
-document.getElementById("desc").innerHTML+=text[i]
-i++
-setTimeout(type,40)
-}
-}
+      <div>
 
-function openLink(url){
-window.open(url,"_blank")
-}
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 mb-8 text-sm text-cyan-300">
+          Культурное пространство Нижнекамска
+        </div>
 
-const audio=document.getElementById("audio")
-const play=document.getElementById("play")
-const progress=document.getElementById("progress")
-const volume=document.getElementById("volume")
+        <h2 class="text-6xl font-black leading-tight mb-8">
+          Дом народного творчества
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+            и искусства
+          </span>
+        </h2>
 
-play.onclick=()=>{
-if(audio.paused){
-audio.play()
-play.innerHTML="❚❚"
-}else{
-audio.pause()
-play.innerHTML="▶"
-}
-}
+        <p class="text-lg text-white/70 leading-8 mb-8 max-w-2xl">
+          Один из самых известных культурных центров Нижнекамска,
+          где проходят концерты, выставки, театральные постановки,
+          городские фестивали и творческие вечера.
+        </p>
 
-volume.oninput=()=>audio.volume=volume.value
+        <div class="flex flex-wrap gap-4">
 
-audio.addEventListener("loadedmetadata",()=>{
-progress.max=audio.duration
-})
+          <a
+            href="#events"
+            class="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 text-black font-bold hover:scale-105 transition"
+          >
+            Смотреть мероприятия
+          </a>
 
-audio.addEventListener("timeupdate",()=>{
-progress.value=audio.currentTime
-})
+          <a
+            href="https://www.aviasales.ru/"
+            target="_blank"
+            class="px-8 py-4 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 transition inline-block"
+          >
+            Купить билет
+          </a>
 
-progress.oninput=()=>{
-audio.currentTime=progress.value
-}
+        </div>
 
-document.getElementById("overlay").onclick=()=>{
-document.getElementById("overlay").classList.add("hide")
-audio.play().catch(()=>{})
-type()
-}
+      </div>
 
-const card=document.getElementById("card")
+      <div class="relative">
 
-document.addEventListener("mousemove",(e)=>{
-const x=(window.innerWidth/2-e.clientX)/40
-const y=(window.innerHeight/2-e.clientY)/40
-card.style.transform=`rotateY(${x}deg) rotateX(${y}deg)`
-})
-</script>
+        <div class="absolute -inset-4 bg-gradient-to-r from-fuchsia-500 to-cyan-400 rounded-[40px] blur-2xl opacity-40"></div>
+
+        <img
+          src="images/main.jpg"
+          class="relative rounded-[40px] border border-white/10 shadow-2xl w-full"
+        />
+
+      </div>
+
+    </section>
+
+    <section class="relative z-10 max-w-7xl mx-auto px-8 py-12">
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="p-8 rounded-[32px] bg-white/5 border border-white/10 backdrop-blur-xl">
+
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 mb-6"></div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Главная сцена города
+          </h3>
+
+          <p class="text-white/60 leading-7">
+            Именно здесь проходят самые крупные концерты,
+            фестивали и театральные постановки Нижнекамска.
+          </p>
+
+        </div>
+
+        <div class="p-8 rounded-[32px] bg-white/5 border border-white/10 backdrop-blur-xl">
+
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 mb-6"></div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Современное пространство
+          </h3>
+
+          <p class="text-white/60 leading-7">
+            Культурный центр объединяет музыку,
+            искусство, технологии и молодёжные проекты.
+          </p>
+
+        </div>
+
+        <div class="p-8 rounded-[32px] bg-white/5 border border-white/10 backdrop-blur-xl">
+
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 mb-6"></div>
+
+          <h3 class="text-2xl font-bold mb-4">
+            Цифровой сервис
+          </h3>
+
+          <p class="text-white/60 leading-7">
+            Онлайн-платформа помогает быстро покупать билеты
+            и узнавать о новых событиях.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="events" class="relative z-10 max-w-7xl mx-auto px-8 py-32">
+
+      <div class="absolute inset-0 bg-gradient-to-r from-fuchsia-500/10 to-cyan-400/10 blur-3xl"></div>
+
+      <div class="relative z-10 mb-20">
+
+        <div class="inline-flex px-5 py-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 tracking-[0.3em] text-sm uppercase mb-8">
+          Атмосфера центра
+        </div>
+
+        <h3 class="text-7xl font-black leading-tight mb-8">
+          Культурная жизнь
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-500">
+            нового поколения
+          </span>
+        </h3>
+
+        <p class="text-white/60 text-2xl leading-[50px] max-w-5xl">
+          Пространство объединяет музыку,
+          цифровое искусство, театральные выступления,
+          выставки, фестивали и современные шоу.
+        </p>
+
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-10">
+
+        <div class="group relative overflow-hidden rounded-[40px] border border-white/10 bg-white/5 backdrop-blur-xl">
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent z-10"></div>
+
+          <img
+            src="images/main1.png"
+            class="w-full h-[520px] object-cover group-hover:scale-110 transition duration-700"
+          />
+
+          <div class="absolute bottom-0 left-0 p-8 z-20">
+
+
+          </div>
+
+        </div>
+
+        <div class="group relative overflow-hidden rounded-[40px] border border-white/10 bg-white/5 backdrop-blur-xl">
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent z-10"></div>
+
+          <img
+            src="images/main2.png"
+            class="w-full h-[520px] object-cover group-hover:scale-110 transition duration-700"
+          />
+
+          <div class="absolute bottom-0 left-0 p-8 z-20">
+
+            <div class="10 border border-fuchsia-500/20 text-fuchsia-300 text-sm">
+            </div>
+
+            <h4 class="text-3xl font-black mb-4">
+            </h4>
+
+            <p class="text-white/70 leading-8">
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="group relative overflow-hidden rounded-[40px] border border-white/10 bg-white/5 backdrop-blur-xl">
+
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent z-10"></div>
+
+          <img
+            src="images/main3.png"
+            class="w-full h-[520px] object-cover group-hover:scale-110 transition duration-700"
+          />
+
+          <div class="absolute bottom-0 left-0 p-8 z-20">
+
+            <div class="10 border border-pink-500/20 text-pink-300 text-sm">
+            </div>
+
+            <h4 class="text-3xl font-black mb-4">
+            </h4>
+
+            <p class="text-white/70 leading-8">
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="tickets" class="relative z-10 max-w-7xl mx-auto px-8 py-24 grid lg:grid-cols-2 gap-10">
+
+      <div class="rounded-[40px] p-10 bg-gradient-to-br from-white/10 to-white/5 border border-white/10">
+
+        <div class="text-cyan-300 uppercase tracking-[0.3em] text-sm mb-5">
+          Афиша событий
+        </div>
+
+        <h3 class="text-5xl font-black leading-tight mb-10">
+          Купить билеты
+        </h3>
+
+        <div class="space-y-5">
+
+          <div class="flex items-center justify-between p-5 rounded-2xl bg-black/30 border border-white/10">
+
+            <div>
+              <div class="text-lg font-bold">
+                Симфонический вечер
+              </div>
+
+              <div class="text-white/50 mt-1">
+                концерт
+              </div>
+            </div>
+
+            <a
+              href="https://www.aviasales.ru/"
+              target="_blank"
+              class="px-6 py-3 rounded-xl border border-cyan-400 text-cyan-300 font-bold hover:bg-cyan-400 hover:text-black transition"
+            >
+              КУПИТЬ БИЛЕТЫ
+            </a>
+
+          </div>
+
+          <div class="flex items-center justify-between p-5 rounded-2xl bg-black/30 border border-white/10">
+
+            <div>
+              <div class="text-lg font-bold">
+                Театральная премьера
+              </div>
+
+              <div class="text-white/50 mt-1">
+                спектакль
+              </div>
+            </div>
+
+            <a
+              href="https://www.aviasales.ru/"
+              target="_blank"
+              class="px-6 py-3 rounded-xl border border-fuchsia-400 text-fuchsia-300 font-bold hover:bg-fuchsia-400 hover:text-black transition"
+            >
+              КУПИТЬ БИЛЕТЫ
+            </a>
+
+          </div>
+
+          <div class="flex items-center justify-between p-5 rounded-2xl bg-black/30 border border-white/10">
+
+            <div>
+              <div class="text-lg font-bold">
+                Музыкальный фестиваль
+              </div>
+
+              <div class="text-white/50 mt-1">
+                фестиваль
+              </div>
+            </div>
+
+            <a
+              href="https://www.aviasales.ru/"
+              target="_blank"
+              class="px-6 py-3 rounded-xl border border-pink-400 text-pink-300 font-bold hover:bg-pink-400 hover:text-black transition"
+            >
+              КУПИТЬ БИЛЕТЫ
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="rounded-[34px] p-8 bg-gradient-to-r from-fuchsia-500/20 to-cyan-400/20 border border-white/10">
+
+        <div class="text-white/60 mb-4">
+          Лучшее предложение недели
+        </div>
+
+        <div class="text-5xl font-black mb-6">
+          -50%
+        </div>
+
+        <div class="text-xl leading-8 text-white/80 mb-8">
+          Скидки на концерты,
+          спектакли и молодёжные мероприятия.
+        </div>
+
+        <a
+          href="https://www.aviasales.ru/"
+          target="_blank"
+          class="px-6 py-4 rounded-2xl bg-white text-black font-bold hover:scale-105 transition inline-block"
+        >
+          КУПИТЬ БИЛЕТЫ
+        </a>
+
+      </div>
+
+    </section>
+
+    <footer
+      id="contacts"
+      class="relative z-10 border-t border-white/10 px-8 py-12 flex flex-col lg:flex-row gap-8 items-start lg:items-center justify-between"
+    >
+
+      <div>
+
+        <div class="text-3xl font-black mb-3">
+          Портфолио
+        </div>
+
+        <div class="text-white/70 leading-8">
+
+          <div>
+            <span class="text-white">Имя:</span> Ильназ
+          </div>
+
+          <div>
+            <span class="text-white">Почта:</span> ilnazxuligan@gmail.com
+          </div>
+
+          <div>
+            <span class="text-white">Telegram:</span> @FlowersBack
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="flex flex-wrap gap-4">
+
+        <a
+          href="mailto:ilnazxuligan@gmail.com"
+          class="px-6 py-4 rounded-2xl bg-white/10 border border-white/10 hover:bg-white/20 transition"
+        >
+          Написать
+        </a>
+
+        <a
+          href="https://t.me/FlowersBack"
+          target="_blank"
+          class="px-6 py-4 rounded-2xl bg-gradient-to-r from-cyan-400 to-fuchsia-500 text-black font-bold hover:scale-105 transition"
+        >
+          Telegram
+        </a>
+
+      </div>
+
+    </footer>
+
+  </div>
 
 </body>
 </html>
